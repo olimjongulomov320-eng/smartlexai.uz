@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data anonymiser: what it is and why it matters — Smartlex</title>
+<meta name="description" content="How documents stay confidential when external AI models are part of the workflow: personal data is masked before a request is sent.">
+<link rel="canonical" href="https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/">
+<link rel="alternate" hreflang="x-default" href="https://smartlexai.uz/">
+<meta property="og:title" content="Data anonymiser: what it is and why it matters — Smartlex">
+<meta property="og:description" content="How documents stay confidential when external AI models are part of the workflow: personal data is masked before a request is sent.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/">
+<meta property="og:site_name" content="Smartlex">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://smartlexai.uz/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://smartlexai.uz/assets/og.png">
+<meta name="theme-color" content="#16131C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 56'%3E%3Cpath fill='%23FF3172' d='M19.7.9C14.6 2 10.6 4.3 7 8 4.8 10.3 3.7 11.9 2.2 14.9.7 18.2.2 20.4 0 24.3c-.2 6 1.1 10.5 4.6 15.5l1 1.4.7-.5c.4-.2 5.4-2.9 11.1-5.9 5.6-3 10.2-5.5 10.2-5.6 0-.1-.9-.5-2.1-1-15.9-6.2-15.7-6-17.2-9.1-.6-1.3-.8-1.8-.8-3.3 0-1.9.7-3.7 2-5.2 1.5-1.7 2.9-2.2 15-5 6.2-1.4 11.4-2.7 11.4-2.7.2-.2-2.2-1.1-4.3-1.7-3.1-.9-8.9-1-12-.3zM32.6 10.6c-7.3 2.2-13.5 4-13.9 4.1-.5.1 1.4 1 8.5 3.8 10.5 4.2 11.3 4.6 12.4 5.8 1.4 1.6 2 3.3 2 5.4 0 1.6-.1 2-.8 3.4-.5 1-1.2 2-1.8 2.5-.6.5-7.5 5.2-15.4 10.4C15.8 51.2 9.4 55.5 9.4 55.5s3.2-1.2 6.9-2.7c6.4-2.6 6.9-2.7 8.1-2.6 1.7.2 6.1-.5 8.4-1.2 7.9-2.7 14.2-9.2 16.4-17.4.9-3.4 1.1-7.8.4-11.3-.7-3.1-2-6.4-4-9.2l-1.5-2.2 1.1-1.1c.6-.6 1-1.1.9-1.1-.1 0-6.2 1.8-13.5 3.9z'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/site.css">
+<style>
+.en-hero{padding:88px 0 40px;position:relative;overflow:hidden}
+.en-hero .hero-grid{align-items:stretch}
+.en-hero .h1{margin-bottom:24px}
+.glance{background:var(--ink);color:#fff;border-radius:28px;padding:34px 36px;display:flex;flex-direction:column;gap:6px}
+.glance h2{font-size:15px;font-weight:650;letter-spacing:0;color:#C9C6D0;margin-bottom:10px}
+.glance .row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:14px 0;border-bottom:1px solid #2F2A37}
+.glance .row:last-child{border-bottom:0}
+.glance dt{color:#B5B0BE;font-size:15px}
+.glance dd{margin:0;font-weight:650;text-align:right}
+.glance dl{margin:0}
+.fcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fcard{border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;background:#fff;transition:border-color .25s,transform .35s var(--ease)}
+.fcard:hover{border-color:var(--ink);transform:translateY(-3px)}
+.fcard h3{display:flex;align-items:center;gap:10px}
+.fcard .fi{width:22px;height:22px;flex:none;color:var(--brand)}
+.fcard p{color:var(--muted);font-size:15px}
+.fcard.wide{grid-column:span 2;background:var(--bg-soft);border-color:var(--bg-soft)}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pillrow span{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who div{padding:24px;border-radius:20px;background:#221D2A;display:flex;flex-direction:column;gap:8px}
+.who b{font-size:18px}
+.who p{color:#C9C6D0;font-size:15px}
+.en-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.en-plan{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:6px}
+.en-plan.pop{border:2px solid var(--brand)}
+.en-plan .nm{font-weight:750;font-size:19px}
+.en-plan .w{color:var(--muted);font-size:14px;margin-bottom:14px}
+.en-plan .pr{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.en-plan .pr span{font-size:16px;font-weight:600;color:var(--muted)}
+.en-plan .per{color:var(--muted);font-size:14px}
+.contact{background:var(--ink);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact h2{color:#fff}
+.contact .lead{color:#C9C6D0;margin-top:16px}
+.contact ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.contact li a,.contact li span{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2F2A37;font-weight:600}
+.contact li small{color:#9D98A8;font-weight:500;font-size:14px}
+.contact li a:hover{color:var(--brand-dark)}
+.contact .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.contact .btn-ghost{background:transparent;color:#fff;border-color:#4A4453}
+.contact .btn-ghost:hover{border-color:#fff}
+@media (max-width:1080px){
+  .fcards,.en-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact{grid-template-columns:minmax(0,1fr);padding:40px 28px}
+}
+@media (max-width:680px){
+  .fcards,.en-plans,.who{grid-template-columns:minmax(0,1fr)}
+  .fcard.wide{grid-column:auto}
+  .glance{padding:26px 22px}
+  .glance .row{flex-direction:column;gap:2px}
+  .glance dd{text-align:left}
+  .contact{padding:32px 20px;border-radius:24px}
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/#post",
+   "headline": "Data anonymiser: what it is and why it matters",
+   "description": "How documents stay confidential when external AI models are part of the workflow: personal data is masked before a request is sent.",
+   "datePublished": "2025-11-26",
+   "dateModified": "2025-11-26",
+   "inLanguage": "en",
+   "url": "https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/",
+   "mainEntityOfPage": "https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/",
+   "wordCount": 274,
+   "articleSection": "Product",
+   "image": "https://smartlexai.uz/assets/blog/posts/ffb4881214.webp",
+   "author": {
+    "@type": "Organization",
+    "name": "Smartlex",
+    "url": "https://smartlexai.uz/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Smartlex",
+    "legalName": "LEGAL TECH LLC",
+    "url": "https://smartlexai.uz/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://smartlexai.uz/en/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "News",
+     "item": "https://smartlexai.uz/en/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Data anonymiser: what it is and why it matters",
+     "item": "https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body class="sub">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="6" rx="1.5"/><rect x="14" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 9v3a3 3 0 003 3h4.5M17.5 15v-3"/><circle cx="17.5" cy="7" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M9 8h6M9 11h4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a2 2 0 003.4 0"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.8a1.5 1.5 0 013 0V11"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 3.6L2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8s.6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.6zM9.2 13.4l9-5.7c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.4z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3zM9 9h2.9v1.7c.5-.9 1.7-2 3.6-2 3.8 0 4.5 2.5 4.5 5.8V21h-3v-5.8c0-1.4 0-3.2-2-3.2s-2.2 1.5-2.2 3.1V21H9z"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 00-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 002 8.2 31 31 0 001.6 12 31 31 0 002 15.8a3 3 0 002.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 002.1-2.1 31 31 0 00.4-3.8 31 31 0 00-.4-3.8zM10 15V9l5.2 3z"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.1L14.2 2C10.9 2 10 4.4 10 6.4v2.1H7.5V12H10v10h4V12h3l.5-3.5z"/></symbol>
+    <symbol id="logo" viewBox="0 0 50 56"><path d="M19.6913 0.914154C14.5875 2.04084 10.5671 4.27025 7.00416 7.96195C4.76526 10.2872 3.65785 11.9413 2.23747 14.9139C0.67265 18.1741 0.167092 20.3555 0.0226467 24.3109C-0.194021 30.28 1.13006 34.8347 4.59675 39.8209L5.55971 41.2112L6.30601 40.7558C6.71527 40.5161 11.6746 37.8551 17.3561 34.8586C23.0135 31.8621 27.6358 29.3451 27.6358 29.2492C27.6358 29.1773 26.6969 28.7458 25.5172 28.2903C9.5801 22.1055 9.82085 22.2493 8.32825 19.2288C7.67824 17.8864 7.55787 17.383 7.55787 15.9447C7.55787 14.0029 8.25602 12.205 9.55603 10.7187C11.0486 9.01672 12.469 8.53728 24.6024 5.70857C30.8135 4.27025 35.9414 3.04767 35.9895 2.99973C36.1821 2.83192 33.7747 1.84907 31.6561 1.24976C28.5987 0.41074 22.7728 0.242939 19.6913 0.914154Z"/><path d="M32.5709 10.6468C25.3005 12.8043 19.0653 14.6502 18.7282 14.7221C18.2468 14.8419 20.1005 15.681 27.2746 18.5336C37.7469 22.7288 38.5895 23.1123 39.6728 24.3349C41.045 25.9171 41.7191 27.643 41.7191 29.7046C41.7191 31.2628 41.5987 31.7423 40.9247 33.1087C40.4432 34.0915 39.7209 35.0744 39.095 35.6257C38.5172 36.1292 31.5839 40.7797 23.6875 45.9817C15.7912 51.1597 9.36338 55.4507 9.38746 55.4986C9.43561 55.5466 12.5412 54.3479 16.2968 52.8377C22.7246 50.2487 23.206 50.1049 24.3616 50.2248C26.0227 50.4165 30.4765 49.7693 32.7876 48.9782C40.7321 46.3173 46.9432 39.7489 49.1821 31.6224C50.121 28.2663 50.2654 23.7835 49.5432 20.3555C48.8932 17.2152 47.4969 13.955 45.5469 11.1023L44.0543 8.89687L45.1858 7.79415C45.7876 7.19485 46.1728 6.69143 46.0525 6.7154C45.908 6.7154 39.8654 8.48934 32.5709 10.6468Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.6-3.1 8-7.5 9.4-4.4-1.4-7.5-4.8-7.5-9.4V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 015.5 4H8M16 4h2.5A1.5 1.5 0 0120 5.5V8M20 16v2.5a1.5 1.5 0 01-1.5 1.5H16M8 20H5.5A1.5 1.5 0 014 18.5V16"/><path d="M8 9.5h8M8 12.5h8M8 15.5h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.4 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.4-3.6-8.5s1.2-6 3.6-8.5z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a href="../../#top" class="logo" aria-label="Smartlex — home"><svg viewBox="0 0 50 56" aria-hidden="true"><use href="#logo"/></svg>Smartlex</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../#product">Product</a>
+      <a href="../../#tech">Technology</a>
+      <a href="../../#who">Who it's for</a>
+      <a href="../../about/">Company</a>
+      <a href="../../#pricing">Pricing</a>
+      <a href="../" aria-current="page">News</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+    <div class="hdr-r">
+      <div class="lang" aria-label="Language"><a href="../../../blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="ru" lang="ru">RU</a><a href="../../../uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="uz" lang="uz">UZ</a><a href="#" class="on" aria-current="true">EN</a></div>
+      <a class="phone" href="tel:+998555148880">+998 55 514 88 80</a>
+      <a class="btn btn-primary btn-sm" href="../../#contact">Request a demo</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="b1" d="M4 7h16"/><path class="b2" d="M4 12h16"/><path class="b3" d="M4 17h16"/></svg>
+    </button>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Mobile menu">
+    <a href="../../#product">Product</a>
+    <a href="../../#tech">Technology</a>
+    <a href="../../#who">Who it's for</a>
+    <a href="../../about/">Company</a>
+    <a href="../../#pricing">Pricing</a>
+    <a href="../" aria-current="page">News</a>
+    <a href="../../#faq">FAQ</a>
+    <a href="../../#contact">Contact</a>
+    <div class="row">
+      <div class="lang"><a href="../../../blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="ru" lang="ru">RU</a><a href="../../../uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="uz" lang="uz">UZ</a><a href="#" class="on" aria-current="true">EN</a></div>
+      <a class="phone" href="tel:+998555148880">+998 55 514 88 80</a>
+    </div>
+    <a class="btn btn-primary" href="../../#contact" style="margin-top:12px;border:0">Request a demo</a>
+  </nav>
+</header>
+
+<main id="top">
+<article class="art">
+  <header class="art-h">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="breadcrumbs"><a href="../../">Home</a><span class="sep" aria-hidden="true">/</span><a href="../">News</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Data anonymiser: what it is and why it matters</span></nav>
+      <span class="pmeta"><time datetime="2025-11-26">26 November 2025</time> · <i>Product</i></span>
+      <h1>Data anonymiser: what it is and why it matters</h1>
+      <p class="lead">How documents stay confidential when external AI models are part of the workflow: personal data is masked before a request is sent.</p>
+    </div>
+  </header>
+  <div class="wrap art-w">
+    
+    <div class="art-body">
+<div class="art-note"><p>The full text of this post is published in Russian and Uzbek.</p><div class="btns">
+        <a class="btn btn-primary" href="../../../blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="ru">Read in Russian</a>
+        <a class="btn btn-ghost" href="../../../uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/" hreflang="uz">Read in Uzbek</a></div></div>
+      <div class="art-gal"><img src="../../../assets/blog/posts/07370ebe06.webp" alt="" width="800" height="800" loading="lazy"></div>
+    </div>
+  </div>
+</article>
+
+<section class="sec art-more">
+  <div class="wrap">
+    <div class="blog-top"><div class="sec-head"><h2>More posts</h2></div><a class="btn btn-ghost" href="../">All posts <svg class="go"><use href="#i-arrow"/></svg></a></div>
+    <div class="posts posts-3">
+      <a class="post" data-k="prod" href="../avtomatizirujte-sozdanie-proverku-i-soglasovanie-kontraktov-v-odnom-okne/">
+        <div class="pimg"><img src="../../../assets/blog/posts/791ad7d826.webp" alt="" width="896" height="502" loading="lazy"></div>
+        <div class="pbd"><span class="pmeta"><time datetime="2025-11-26">26 November 2025</time> · <i>Product</i></span><h3>Create, review and approve contracts in one window</h3><p>A contract’s path through Smartlex, step by step: the assistant picks a template, AI reviews the text, and the team approves and signs.</p></div>
+      </a>
+      <a class="post" data-k="prod" href="../smartlexda-endi-onlayn-advokat-xizmati/">
+        <div class="pimg"><img src="../../../assets/blog/posts/2e287350cf.webp" alt="" width="847" height="487" loading="lazy"></div>
+        <div class="pbd"><span class="pmeta"><time datetime="2025-08-19">19 August 2025</time> · <i>Product</i></span><h3>Online advocate service now in Smartlex</h3><p>A team of advocates with 15 years of experience answers legal questions right on the platform.</p></div>
+      </a>
+      <a class="post" data-k="art" href="../zaklyuchajte-sdelki-bystro-i-bez-oshibok-s-ai-platformoj-dlya-upravleniya-zhiznennym-ciklom-dokumentov/">
+        <div class="pimg"><img src="../../../assets/blog/posts/54aa13f62c.webp" alt="" width="785" height="568" loading="lazy"></div>
+        <div class="pbd"><span class="pmeta"><time datetime="2025-11-26">26 November 2025</time> · <i>Article</i></span><h3>Close deals faster and without errors with an AI contract lifecycle platform</h3><p>Contracts are the backbone of a business. Why outdated templates lead to errors and deviations from company standards, and how a CLM platform fixes it.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a href="../../#top" class="logo"><svg viewBox="0 0 50 56" aria-hidden="true"><use href="#logo"/></svg>Smartlex</a>
+        <p>AI platform for contract lifecycle management.</p>
+        <div class="soc">
+          <a href="https://t.me/smartlexuz" aria-label="Telegram" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg></a>
+          <a href="https://www.instagram.com/smartlex_uz/" aria-label="Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.linkedin.com/company/105288570" aria-label="LinkedIn" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg></a>
+          <a href="https://www.youtube.com/@Smartlexuz" aria-label="YouTube" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61569661192332" aria-label="Facebook" target="_blank" rel="noopener"><svg><use href="#i-fb"/></svg></a>
+        </div>
+        <div class="certs" id="docs">
+          <p>Company documents</p>
+          <div class="cert-row">
+            <a class="cert" href="../../../assets/docs/doc1.webp" data-cap="State registration certificate, LEGAL TECH LLC · INN 311 467 820 · 12.07.2024 (in Russian)"><img src="../../../assets/docs/doc1.webp" alt="State registration certificate of LEGAL TECH LLC" width="900" height="1274" loading="lazy"></a>
+            <a class="cert" href="../../../assets/docs/doc2.webp" data-cap="Legal entity details, LEGAL TECH LLC (in Russian)"><img src="../../../assets/docs/doc2.webp" alt="Legal entity details of LEGAL TECH LLC" width="900" height="1272" loading="lazy"></a>
+            <a class="cert" href="../../../assets/docs/minjust-letter-2025.webp" data-cap="Letter of thanks from the Ministry of Justice of Uzbekistan for taking part in the IV International Legal Forum “Tashkent Law Spring”, 13 June 2025"><img src="../../../assets/docs/minjust-letter-2025.webp" alt="Letter of thanks from the Ministry of Justice of Uzbekistan, 2025" width="900" height="1232" loading="lazy"></a>
+            <div class="cert itp" title="IT Park resident certificate No. 5580, 27 February 2026"><b>IT Park</b><span>Resident · No. 5580</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul><li><a href="../../#product">Features</a></li><li><a href="../../#who">Who it's for</a></li><li><a href="../../#pricing">Pricing</a></li><li><a href="/en/knowledge-base/">Knowledge base</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="../../about/">About</a></li><li><a href="../">Blog</a></li><li><a href="https://www.linkedin.com/company/105288570" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://t.me/aismartlexsupportbot">Support chat</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul><li><a href="tel:+998555148880">+998 55 514 88 80</a></li><li><a href="mailto:info@smartlexai.uz">info@smartlexai.uz</a></li><li>5 Yakkasaray St, Tashkent</li><li>LEGAL TECH LLC, <span style="white-space:nowrap">INN 311 467 820</span></li></ul>
+      </div>
+    </div>
+    <div class="ftr-b">
+      <span>© 2026 Smartlex. All rights reserved.</span>
+      <nav><a href="/en/privacy-policy/">Privacy policy</a><a href="/agreement/" hreflang="ru">Terms of use (RU)</a></nav>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Document">
+  <button type="button" aria-label="Close" data-close>&times;</button>
+  <p></p>
+</dialog>
+
+<script src="../../../assets/page.js" defer></script>
+</body>
+</html>

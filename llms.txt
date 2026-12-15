@@ -1,0 +1,40 @@
+# Smartlex
+
+> Smartlex is an AI contract lifecycle management (CLM) platform for lawyers and businesses in Uzbekistan, developed by LEGAL TECH LLC (Tashkent, IT Park resident No. 5580, taxpayer ID 311 467 820, registered 12 July 2024). It builds documents from templates, reviews contract risks with AI inside Microsoft Word, routes approvals and tracks obligation deadlines. Interface in Russian, Uzbek and English.
+
+## Key facts
+- Company: LEGAL TECH LLC, 5 Yakkasaray St, Tashkent, Uzbekistan. Email info@smartlexai.uz, phone +998 55 514 88 80.
+- Founders: Saydulla Mixliyev (former judge in civil and administrative courts) and Abdulloh Sodiq (formerly Ruslan Sadikov; managing partner of a law firm, co-founder of GSP LAW).
+- Team: 11 lawyers, advocates and experts, including a former Supreme Court judge (Dilbar Suyunova, DSc) and a professor of private international law (Said Gulyamov).
+- Product modules: document builder, Smartlex AI assistant in Microsoft Word, collaboration, approval workflow, AI clause library, obligation tracking, Smartlex Drive.
+- Data protection: personal data and company details are anonymised before a request reaches an AI model; on Smart Enterprise the platform runs on the client's own servers.
+- Integrations in production: EPIGU (public services portal), EGRPO (company registry), Microsoft Word add-in, custom company directories.
+- Pricing (UZS per month): Private 375,000; Smart Start 500,000; Smart VIP 11,125,000; Smart Enterprise on request.
+
+## Pages
+- [Home (Russian)](https://smartlexai.uz/): product overview, pricing, FAQ
+- [Home (Uzbek)](https://smartlexai.uz/uz/)
+- [Home (English)](https://smartlexai.uz/en/)
+- [About the company](https://smartlexai.uz/en/about/): founders, milestones, team, company documents
+- [Blog](https://smartlexai.uz/blog/): articles and company news
+- [Pricing](https://smartlexai.uz/#pricing)
+- [Video tutorials](https://smartlexai.uz/en/knowledge-base/)
+- [Public offer (Russian)](https://smartlexai.uz/fiz-ofert/)
+- [Privacy policy](https://smartlexai.uz/privacy-policy/)
+
+## Posts
+- [Create, review and approve contracts in one window](https://smartlexai.uz/blog/avtomatizirujte-sozdanie-proverku-i-soglasovanie-kontraktov-v-odnom-okne/) (2025-11-26, in Russian; Uzbek version at /uz/): A contract’s path through Smartlex, step by step: the assistant picks a template, AI reviews the text, and the team approves and signs.
+- [Close deals faster and without errors with an AI contract lifecycle platform](https://smartlexai.uz/blog/zaklyuchajte-sdelki-bystro-i-bez-oshibok-s-ai-platformoj-dlya-upravleniya-zhiznennym-ciklom-dokumentov/) (2025-11-26, in Russian; Uzbek version at /uz/): Contracts are the backbone of a business. Why outdated templates lead to errors and deviations from company standards, and how a CLM platform fixes it.
+- [8 things lawyers should never do by hand again](https://smartlexai.uz/blog/8-veshej-kotorye-yuristy-bolshe-nikogda-ne-dolzhny-delat-rukami/) (2025-11-26, in Russian; Uzbek version at /uz/): Hunting for typos, comparing revisions, checking company details and other routine work that Smartlex takes over.
+- [10 things lawyers hate](https://smartlexai.uz/blog/10-veshej-kotorye-nenavidyat-yuristy/) (2025-11-26, in Russian; Uzbek version at /uz/): From constant changes in legislation to endless document routine, and how automation helps.
+- [Data anonymiser: what it is and why it matters](https://smartlexai.uz/blog/anonimajzer-dannyh-chto-eto-i-dlya-chego-on/) (2025-11-26, in Russian; Uzbek version at /uz/): How documents stay confidential when external AI models are part of the workflow: personal data is masked before a request is sent.
+- [Three legal bottlenecks in banks](https://smartlexai.uz/blog/3-osnovnyh-yuridicheskih-problem-v-bankah/) (2025-11-25, in Russian; Uzbek version at /uz/): Loan security documentation, pledges and approvals in branches without in-house lawyers, and how templates and AI assistants solve them.
+- [AI in legal education: a step towards a new stage](https://smartlexai.uz/blog/yuridik-talimda-suniy-intellekt-yangi-bosqich-sari-qadam/) (2025-08-19, in Russian; Uzbek version at /uz/): A meeting held under Cabinet of Ministers Resolution No. 171 and Minister of Justice Order No. 122-um on adopting AI.
+- [How lawyers and accountants use AI: top 10 use cases](https://smartlexai.uz/blog/yuristlar-va-buxgalterlar-aidan-qanday-foydalanmoqda-top-10-user-case/) (2025-08-19, in Russian; Uzbek version at /uz/): The most frequent requests we collected from clients and lawyers.
+- [Online advocate service now in Smartlex](https://smartlexai.uz/blog/smartlexda-endi-onlayn-advokat-xizmati/) (2025-08-19, in Russian; Uzbek version at /uz/): A team of advocates with 15 years of experience answers legal questions right on the platform.
+- [Smartlex runs an AI webinar for advocates](https://smartlexai.uz/blog/smartlex-advokatlar-uchun-suniy-intellekt-mavzusida-vebinar-otkazdi/) (2025-08-19, in Russian; Uzbek version at /uz/): On 3 May 2025 at the Chamber of Advocates, the Smartlex founders spoke about bringing AI into advocates’ work and the laws that govern it.
+- [Smartlex helps law students in legal practice](https://smartlexai.uz/blog/smartlex-talabalarning-huquqiy-amaliyotdagi-samarali-yordamchisi/) (2025-08-19, in Russian; Uzbek version at /uz/): On 29 January 2025 we presented the platform to Law Clinic students.
+- [Smartlex presentation draws strong interest at Milliard Klub](https://smartlexai.uz/blog/milliard-klubda-smartlex-taqdimoti-katta-qiziqish-uygotdi/) (2025-08-19, in Russian; Uzbek version at /uz/): On 23 December company leaders saw how Smartlex automates documents and legal processes.
+- [Day two of Tashkent Law Spring 2025 wraps up](https://smartlexai.uz/blog/law-spring-tashkent-2025-forumining-2-kuni-yakunlandi/) (2025-08-07, in Russian; Uzbek version at /uz/): Highlights from the second day of the IV International Legal Forum.
+- [Tashkent Law Spring 2025: the IV International Legal Forum opens](https://smartlexai.uz/blog/tashkent-law-spring-2025-toshkentda-iv-xalqaro-yuridik-forumi-boshlanishi/) (2025-08-07, in Russian; Uzbek version at /uz/): The IV International Legal Forum opened in Tashkent, with Smartlex among the participants.
+- [Smartlex: a free month for advocates](https://smartlexai.uz/blog/smartlex-platformasi-advokatlar-uchun-bir-oylik-bepul-foydalanish-imkoniyati-bilan-yangi-bosqich/) (2025-08-07, in Russian; Uzbek version at /uz/): On 18 February the Chamber of Advocates’ leadership met the Smartlex founders and agreed on free access for advocates.
