@@ -369,7 +369,7 @@ p{margin:0;text-wrap:pretty}
 }
 
 /* responsive */
-@media (max-width:1280px){.phone{display:none}}
+@media (max-width:1560px){.hdr-r>.phone{display:none}}
 @media (max-width:1080px){
   .nav,.login,.hdr-r .lang{display:none}
   .hdr-r .btn{display:none}
@@ -767,3 +767,6 @@ html.js .dgrid.rv.in .dcard:nth-child(4){transition-delay:.18s}
 .vt{font-weight:600;line-height:1.35;padding:0 4px 6px}
 .art-body.legal{max-width:780px}
 .art-body.legal h2{margin-top:1.8em}
+
+/* anchors land below the sticky header */
+[id]{scroll-margin-top:84px}

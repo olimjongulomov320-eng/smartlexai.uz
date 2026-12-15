@@ -817,7 +817,15 @@
   /* mobile menu */
   const burger = $('#burger'), mnav = $('#mnav');
   burger.addEventListener('click', () => burger.setAttribute('aria-expanded', mnav.classList.toggle('open')));
-  $$('a', mnav).forEach(a => a.addEventListener('click', () => { mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }));
+  $$('a', mnav).forEach(a => a.addEventListener('click', e => {
+    /* close instantly: the menu lives in the sticky header, so an animated close would shift the page under the scroll */
+    mnav.style.transition = 'none'; mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    void mnav.offsetHeight; mnav.style.transition = '';
+    const h = a.getAttribute('href') || '', i = h.indexOf('#');
+    if (i < 0 || new URL(h, location.href).pathname !== location.pathname) return;
+    const t = document.getElementById(h.slice(i + 1)); if (!t) return;
+    e.preventDefault(); history.pushState(null, '', h.slice(i)); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 
   /* sliding indicator shared by tablists and the segmented control */
   function indicator(container, getActive) {

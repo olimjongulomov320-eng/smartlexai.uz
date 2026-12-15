@@ -610,7 +610,15 @@
   const burger = $('#burger'), mnav = $('#mnav');
   const setMenu = open => { burger.setAttribute('aria-expanded', String(open)); mnav.classList.toggle('open', open); };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-  $$('a', mnav).forEach(a => a.addEventListener('click', () => setMenu(false)));
+  $$('a', mnav).forEach(a => a.addEventListener('click', e => {
+    /* close instantly: the menu lives in the sticky header, so an animated close would shift the page under the scroll */
+    mnav.style.transition = 'none'; mnav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false');
+    void mnav.offsetHeight; mnav.style.transition = '';
+    const h = a.getAttribute('href') || '', i = h.indexOf('#');
+    if (i < 0 || new URL(h, location.href).pathname !== location.pathname) return;
+    const t = document.getElementById(h.slice(i + 1)); if (!t) return;
+    e.preventDefault(); history.pushState(null, '', h.slice(i)); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   const road = $('#road'); if (road) once(road, () => road.classList.add('in'), .3);
   $$('.rv').forEach(el => once(el, () => el.classList.add('in'), .12));
   const lb = $('#lb');
